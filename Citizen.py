@@ -3,11 +3,12 @@ import math
 
 class Citizen:
     def __init__(self):
-
+        self._mobility_progress=0
         self.happiness = 50
         self.stress = 50
 
         self.age = random.uniform(20, 50)
+       
 
         self.social_status = random.choices(
             ["poor", "middle_class", "rich"],
@@ -36,7 +37,7 @@ class Citizen:
         self.energy = 100 * math.exp(-((self.age - 25) ** 2) / 30)
         
         self.skills += (self.energy / 100) * (100 / (100 + self.skills))
-        self.update_social_mobility
+        
     def update_stress(self, income, expenses):
         if income <= 0:
             ratio = 1
